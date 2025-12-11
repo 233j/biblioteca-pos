@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .nav { background: #333; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+        .nav a { color: white; text-decoration: none; margin-right: 15px; font-weight: bold; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; margin-bottom: 20px; background-color: #f9f9f9; }
+        input { display: block; width: 100%; padding: 8px; margin: 5px 0 15px 0; }
+        button { background-color: #007bff; color: white; padding: 10px; border: none; cursor: pointer; width: 100%; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="index.html">📚 Libros</a>
+        <a href="usuarios.html">👥 Usuarios</a>
+    </div>
+
+    <h1>👥 Registro de Estudiantes/Clientes</h1>
+
+    <div class="card">
+        <h3>Registrar Nuevo Usuario</h3>
+        <form id="formUsuario">
+            <input type="hidden" id="id_usuario_editar"> <label>Nombre Completo:</label>
+            <label>Nombre Completo:</label>
+            <input type="text" id="nombre" required>
+            
+            <label>Matrícula / ID:</label>
+            <input type="text" id="matricula" required>
+            
+            <label>Teléfono:</label>
+            <input type="text" id="telefono" required>
+
+            <button type="submit">Registrar Usuario</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Lista de Usuarios</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Matrícula</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaUsuarios">
+                </tbody>
+        </table>
+    </div>
+
+    <script src="usuarios.js"></script>
+</body>
+</html>

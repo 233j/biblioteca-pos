@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Punto de Venta - Biblioteca</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 20px auto; padding: 20px; }
+        .nav { background: #333; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+        .nav a { color: white; text-decoration: none; margin-right: 15px; font-weight: bold; }
+        .container { display: flex; gap: 20px; }
+        .box { border: 1px solid #ccc; padding: 15px; border-radius: 8px; flex: 1; background: #f9f9f9; }
+        select, input, button { width: 100%; padding: 10px; margin-bottom: 10px; }
+        button.add { background: #28a745; color: white; border: none; cursor: pointer; }
+        button.checkout { background: #007bff; color: white; border: none; cursor: pointer; font-size: 1.2em; }
+        .item-carrito { display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 5px; }
+        .btn-rojo { background: #dc3545; color: white; border: none; padding: 2px 8px; cursor: pointer; width: auto; }
+        .item-carrito { 
+            display: flex; 
+            align-items: center; 
+            border-bottom: 1px solid #ddd; 
+            padding: 10px; 
+            gap: 10px;
+        }
+        
+        .item-carrito img {
+            width: 40px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .item-carrito .info {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="index.html">📚 Libros</a>
+        <a href="usuarios.html">👥 Usuarios</a>
+        <a href="prestamos.html" style="color: #ffc107;">🛒 Préstamo (POS)</a>
+    </div>
+
+    <h1>🛒 Nueva Transacción de Préstamo</h1>
+
+    <div class="container">
+        <div class="box">
+            <h3>1. Datos del Cliente</h3>
+            <label>Seleccionar Usuario:</label>
+            <select id="selectUsuario">
+                <option value="">Cargando usuarios...</option>
+            </select>
+            
+            <label>Fecha de Devolución:</label>
+            <input type="date" id="fechaDevolucion">
+
+            <hr>
+
+            <h3>2. Agregar Libros</h3>
+            <label>Seleccionar Libro (Stock):</label>
+            <select id="selectLibro">
+                <option value="">Cargando libros...</option>
+            </select>
+            <button class="add" onclick="agregarAlCarrito()">➕ Agregar al Carrito</button>
+        </div>
+
+        <div class="box">
+            <h3>3. Resumen del Préstamo</h3>
+            <div id="listaCarrito">
+                <p>El carrito está vacío.</p>
+            </div>
+            <hr>
+            <h4>Total Libros: <span id="totalLibros">0</span></h4>
+            <button class="checkout" onclick="finalizarPrestamo()">✅ Confirmar Préstamo</button>
+        </div>
+    </div>
+
+    <script src="prestamos.js"></script>
+</body>
+</html>
